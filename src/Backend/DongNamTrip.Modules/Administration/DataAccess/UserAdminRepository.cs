@@ -25,7 +25,7 @@ public sealed class UserAdminRepository(DongNamTripDbContext db)
         if (!string.IsNullOrWhiteSpace(query)) { var q = query.Trim(); source = source.Where(x => x.HoTen.Contains(q) || x.Email.Contains(q)); }
         if (!string.IsNullOrWhiteSpace(role)) source = source.Where(x => x.TaikhoanVaitro.Any(r => r.MaVaiTroNavigation.TenVaiTro == role));
         var accounts = await source.OrderBy(x => x.HoTen).ThenBy(x => x.MaTk).ToListAsync(ct);
-        return accounts.Select(x => new AdminAccount(x.MaTk, x.HoTen, x.Email, x.TrangThai, x.TaikhoanVaitro.Select(r => r.MaVaiTroNavigation.TenVaiTro).Order().ToArray())).ToList();
+        return accounts.Select(x => new AdminAccount(x.MaTk, x.HoTen, x.Email, x.TrangThai, x.TaikhoanVaitro.Select(r => r.MaVaiTroNavigation.TenVaiTro).Order().ToArray(), x.SoDienThoai, x.NgayTao)).ToList();
     }
 
     public async Task<AdminAccountPage> AccountPageAsync(string group, string? query, string? role, string? status, int page, CancellationToken ct)
